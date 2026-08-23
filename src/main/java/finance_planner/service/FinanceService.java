@@ -1,4 +1,4 @@
-package finance_planner;
+package finance_planner.service;
 
 import finance_planner.model.*;
 import finance_planner.repositories.AccountRepository;
@@ -34,15 +34,19 @@ public class FinanceService {
         return account;
     }
 
+    public Account getAccount(int accountId) {
+        return accountRepository.findById(accountId)
+                .orElseThrow(() -> new IllegalArgumentException("Account not found"));
+    }
+
+    public List<Account> getAccounts() {
+        return accountRepository.findAll();
+    }
+
     public Category createCategory(String name) {
         Category category = new Category(name);
         categoryRepository.create(category);
         return category;
-    }
-
-    private Account getAccount(int accountId) {
-        return accountRepository.findById(accountId)
-                .orElseThrow(() -> new IllegalArgumentException("Account not found"));
     }
 
     private Category getCategory(int categoryId) {
@@ -83,7 +87,7 @@ public class FinanceService {
         );
     }
 
-    List<TransactionDTO> getTransactions(
+    public List<TransactionDTO> getTransactions(
             int accountId,
             TransactionFilter filter) {
 
